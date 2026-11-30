@@ -3,6 +3,10 @@ package lab4;
 import java.io.FilterOutputStream;
 import java.util.Arrays;
 
+/**
+ * Klasa uruchomieniowa demonstrująca działanie modeli domenowych,
+ * wzorca Budowniczy oraz obiektów DTO (w tym przywracanie stanu z migawki).
+ */
 public class Main {
     public static void main(String[] args){
         //Zadanie 1 klasy encyjne Film, Seans i Bilet
@@ -33,11 +37,13 @@ public class Main {
                 filmDoModyfikacji.getCzasTrwaniaMinuty()
         );
 
+        // Tymczasowa modyfikacja pól obiektu Film
         filmDoModyfikacji.setTytul("Inny tytul");
         filmDoModyfikacji.setGatunek("Romans");
         filmDoModyfikacji.setCzasTrwaniaMinuty(15);
         System.out.println("Po zmianie: " + filmDoModyfikacji);
 
+        // Odtworzenie pierwotnego stanu na podstawie danych z snapshot (FilmDto)
         filmDoModyfikacji.setTytul(snapshot.getTytul());
         filmDoModyfikacji.setGatunek(snapshot.getGatunek());
         filmDoModyfikacji.setCzasTrwaniaMinuty(snapshot.getCzasTrwaniaMinuty());
