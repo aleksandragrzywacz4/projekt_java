@@ -12,6 +12,11 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+/**
+ * Zbiera pracowników ze strony uczelni i przypisuje ich do zakładów na podstawie
+ * nagłówków HTML. Wyniki porządkuje według nazwisk z uwzględnieniem polskich znaków
+ * oraz wyodrębnia osoby ze stopniem dr lub dr inż. (zadania 10.1 i 10.2).
+ */
 public class PracownicyScraper {
 
     public static void main(String[] args) throws IOException {
@@ -87,6 +92,11 @@ public class PracownicyScraper {
         }
     }
 
+    /**
+     * Przyjmuje ostatnie słowo przed przecinkiem jako klucz sortowania.
+     *
+     * @param pracownik tekst ze strony, zawierający stopień naukowy, imię i nazwisko
+     */
     private static String nazwisko(String pracownik) {
         String bezDopisku = pracownik.split(",")[0];
         String[] wyrazy = bezDopisku.trim().split("\\s+");
