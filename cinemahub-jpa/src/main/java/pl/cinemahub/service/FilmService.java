@@ -7,6 +7,11 @@ import pl.cinemahub.repository.FilmRepository;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Warstwa obsługi filmów korzystająca z repozytorium JPA. W Lab 9 rozszerzona
+ * o zliczanie, sprawdzanie istnienia i filtrowanie filmów, aby umożliwić testowanie
+ * poprawnych danych, wartości granicznych i błędnych argumentów.
+ */
 @Service
 public class FilmService {
     private final FilmRepository filmRepository;
@@ -72,6 +77,9 @@ public class FilmService {
                 .toList();
     }
 
+    /**
+     * @param minuty nieujemny próg czasu; filmy o dokładnie tej długości są pomijane
+     */
     public List<Film> getFilmsLongerThan(int minuty) {
         if (minuty < 0) {
             throw new IllegalArgumentException("Czas nie może być ujemny");
