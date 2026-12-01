@@ -8,6 +8,11 @@ import pl.cinemahub.model.Sala;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Zapewnia dostęp do tabeli sale przez JdbcTemplate i mapuje wyniki SQL
+ * na obiekty Sala. Dezaktywacja zachowuje rekord w bazie, a zwykły odczyt
+ * obejmuje zarówno sale aktywne, jak i nieaktywne.
+ */
 @Repository
 public class SalaRepository {
 

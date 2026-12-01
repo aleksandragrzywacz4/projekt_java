@@ -1,6 +1,10 @@
 
 package pl.cinemahub.model;
 
+/**
+ * Model danych filmu odpowiadający rekordowi tabeli filmy. Pole aktywny
+ * pozwala oznaczyć film jako nieaktywny bez usuwania jego danych z bazy.
+ */
 public class Film {
     private Long id;
     private String tytul;
