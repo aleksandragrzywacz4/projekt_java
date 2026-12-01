@@ -13,6 +13,11 @@ import pl.cinemahub.repository.SalaRepository;
 
 import java.util.Comparator;
 
+/**
+ * Punkt startowy aplikacji Spring Boot z dostępem do bazy przez JDBC.
+ * Po uruchomieniu wykonuje przykłady operacji na filmach i salach, obejmujące
+ * dodawanie, aktualizację, dezaktywację oraz trwałe usuwanie rekordów.
+ */
 @SpringBootApplication
 public class CinemahubSpringApplication {
 

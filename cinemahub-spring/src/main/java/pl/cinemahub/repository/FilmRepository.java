@@ -8,6 +8,11 @@ import pl.cinemahub.model.Film;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Zapewnia dostęp do tabeli filmy przez JdbcTemplate i mapuje wyniki SQL
+ * na obiekty Film. Rozróżnia dezaktywację od trwałego usunięcia rekordu;
+ * metody modyfikujące bazę zwracają liczbę zmienionych wierszy.
+ */
 @Repository
 public class FilmRepository {
 
