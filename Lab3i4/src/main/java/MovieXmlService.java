@@ -17,6 +17,11 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Obsługuje format XML z listą filmów przy użyciu drzewa DOM. Przy odczycie
+ * sprawdza wymagane pola i dodatnie ID, pomijając błędne rekordy. Błędy całego
+ * dokumentu lub dostępu do pliku przekazuje do kodu wywołującego.
+ */
 public class MovieXmlService {
 
     // Zapis listy filmów do XML
@@ -57,6 +62,14 @@ public class MovieXmlService {
         }
     }
 
+    /**
+     * Tworzy tekstowy element jako dziecko wskazanego węzła DOM.
+     *
+     * @param document dokument będący właścicielem tworzonych węzłów
+     * @param parent element, do którego zostanie dołączony nowy węzeł
+     * @param name nazwa znacznika XML, np. title
+     * @param value zawartość tekstowa znacznika
+     */
     private static void addElement(Document document, Element parent,
                                    String name, String value) {
 

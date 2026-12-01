@@ -3,6 +3,10 @@ import java.nio.file.*;
 import java.util.*;
 import java.util.stream.*;
 
+/**
+ * Uruchamia przykłady laboratoryjne. Część Lab 3 pokazuje zapis i odczyt XML
+ * oraz porównuje obsługę poprawnej listy filmów z plikiem zawierającym błędne dane.
+ */
 public class Main {
     public static void main(String[] args){
         List<String> elementyKina = Arrays.asList(
