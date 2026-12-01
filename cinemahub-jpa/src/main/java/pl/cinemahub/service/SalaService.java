@@ -7,6 +7,11 @@ import pl.cinemahub.repository.SalaRepository;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Warstwa obsługi sal korzystająca z repozytorium JPA. Rozszerzenie z Lab 9
+ * obejmuje zliczanie, sprawdzanie istnienia oraz wybór sal według aktywności,
+ * pojemności i nazwy, wraz z walidacją argumentów sprawdzaną w testach.
+ */
 @Service
 public class SalaService {
 
@@ -62,6 +67,9 @@ public class SalaService {
                 .toList();
     }
 
+    /**
+     * @param minMiejsc nieujemna dolna granica liczby miejsc, uwzględniana w wyniku
+     */
     public List<Sala> getSaleWithMinimumSeats(int minMiejsc) {
         if (minMiejsc < 0) {
             throw new IllegalArgumentException("Liczba miejsc nie może być ujemna");
