@@ -227,6 +227,38 @@ class FilmServiceTest {
         assertEquals(1, result.size());
         assertSame(film, result.getFirst());
     }
+// Pomijanie filmu bez gatunku
+    @Test
+    void shouldSkipFilmWithoutGenre() {
+        Film film = new Film(1L, "Film bez gatunku", null, 120, true);
+        when(filmRepository.findAll()).thenReturn(List.of(film));
+
+        List<Film> result = filmService.getFilmsByGenre("Akcja");
+
+        assertTrue(result.isEmpty());
+    }
+
+//Pusta lista, gdy żaden film nie pasuje do gatunku
+    @Test
+    void shouldReturnEmptyWhenGenreDoesNotMatch() {
+        Film film = new Film(1L, "Gladiator II", "Akcja", 148, true);
+        when(filmRepository.findAll()).thenReturn(List.of(film));
+
+        List<Film> result = filmService.getFilmsByGenre("Komedia");
+
+        assertTrue(result.isEmpty());
+    }
+
+    
+    @Test
+    void shouldExcludeFilmWithDurationEqualToThreshold() {
+        Film film = new Film(1L, "Film testowy", "Akcja", 120, true);
+        when(filmRepository.findAll()).thenReturn(List.of(film));
+
+        List<Film> result = filmService.getFilmsLongerThan(120);
+
+        assertTrue(result.isEmpty());
+    }
 
     @ParameterizedTest
     @ValueSource(ints = {-1, -100})
