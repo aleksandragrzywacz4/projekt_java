@@ -249,7 +249,7 @@ class FilmServiceTest {
         assertTrue(result.isEmpty());
     }
 
-    
+//sprawdza czy film trwa dokladnei tyle co prog
     @Test
     void shouldExcludeFilmWithDurationEqualToThreshold() {
         Film film = new Film(1L, "Film testowy", "Akcja", 120, true);
