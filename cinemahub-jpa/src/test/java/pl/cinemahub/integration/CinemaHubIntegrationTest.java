@@ -88,4 +88,37 @@ class CinemaHubIntegrationTest {
         assertThat(rooms.findAll()).singleElement()
                 .extracting(Sala::getNazwa).isEqualTo("Sala A");
     }
+
+    @Test
+    void shouldDeleteRoomThroughApi() throws Exception {
+        Sala sala = rooms.saveAndFlush(new Sala(null, "Sala A", 80, true));
+
+        mvc.perform(delete("/api/sale/" + sala.getId())
+                        .header(HttpHeaders.AUTHORIZATION, admin()))
+                .andExpect(status().isNoContent());
+
+        assertThat(rooms.findById(sala.getId())).isEmpty();
+    }
+
+    @Test
+    void shouldReadRoomFromDatabaseThroughApi() throws Exception {
+        Sala sala = rooms.saveAndFlush(new Sala(null, "Sala B", 100, true));
+
+        mvc.perform(get("/api/sale/" + sala.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.nazwa").value("Sala B"))
+                .andExpect(jsonPath("$.liczbaMiejsc").value(100));
+    }
+
+    @Test
+    void shouldRejectAddingFilmWithoutLogin() throws Exception {
+        Film film = new Film(null, "Gladiator", "Akcja", 120, true);
+
+        mvc.perform(post("/api/filmy")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(mapper.writeValueAsString(film)))
+                .andExpect(status().isUnauthorized());
+
+        assertThat(films.count()).isZero();
+    }
 }
