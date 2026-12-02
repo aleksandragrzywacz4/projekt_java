@@ -16,21 +16,36 @@ import java.util.Optional;
 public class FilmService {
     private final FilmRepository filmRepository;
 
+    /**
+     * Wstrzykuje repozytorium filmów przez konstruktor.
+     */
     public FilmService(FilmRepository filmRepository){
         this.filmRepository = filmRepository;
     }
+    /**
+     * Pobiera wszystkie filmy z bazy danych.
+     */
     public List<Film> getAllFilms() {
         return filmRepository.findAll();
     }
 
+    /**
+     * Wyszukuje film po identyfikatorze.
+     */
     public Optional<Film> getFilmById(Long id) {
         return filmRepository.findById(id);
     }
 
+    /**
+     * Zapisuje nowy lub zmodyfikowany film.
+     */
     public Film saveFilm(Film film) {
         return filmRepository.save(film);
     }
 
+    /**
+     * Aktualizuje istniejący film o podanym id; rzuca RuntimeException, gdy brak rekordu.
+     */
     public Film updateFilm(Long id, Film filmDetails) {
         Film film = filmRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Nie znaleziono filmu o id: " + id));
@@ -43,15 +58,24 @@ public class FilmService {
         return filmRepository.save(film);
     }
 
+    /**
+     * Usuwa film o podanym id.
+     */
     public void deleteFilm(Long id) {
         filmRepository.deleteById(id);
     }
 
 
+    /**
+     * Zwraca łączną liczbę filmów w bazie danych.
+     */
     public long countFilms() {
         return filmRepository.count();
     }
 
+    /**
+     * Sprawdza, czy film o poprawnym dodatnim id istnieje w bazie.
+     */
     public boolean filmExists(Long id) {
         if (id == null || id <= 0) {
             return false;
@@ -60,12 +84,19 @@ public class FilmService {
         return filmRepository.existsById(id);
     }
 
+    /**
+     * Zwraca listę filmów oznaczonych jako aktywne.
+     */
     public List<Film> getActiveFilms() {
         return filmRepository.findAll().stream()
                 .filter(Film::isAktywny)
                 .toList();
     }
 
+    /**
+     * Zwraca filmy pasujące do podanego gatunku (bez rozróżniania wielkości liter);
+     * rzuca IllegalArgumentException, gdy gatunek jest pusty lub null.
+     */
     public List<Film> getFilmsByGenre(String gatunek) {
         if (gatunek == null || gatunek.isBlank()) {
             throw new IllegalArgumentException("Gatunek nie może być pusty");

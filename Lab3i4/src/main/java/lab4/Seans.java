@@ -5,6 +5,9 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 
+/**
+ * Klasa modelu opisująca seans filmowy (powiązanie filmu, sali oraz godzine emisji).
+ */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

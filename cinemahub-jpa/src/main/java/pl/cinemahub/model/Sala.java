@@ -2,13 +2,19 @@ package pl.cinemahub.model;
 
 import jakarta.persistence.*;
 
+/**
+ * Encja JPA mapująca tabelę sale w bazie danych.
+ * Opisuje salę kinową, jej pojemność oraz status dostępności.
+ */
 @Entity
 @Table(name = "sale")
 public class Sala {
+    // Klucz główny generowany automatycznie przez bazę danych
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Nazwa sali jest wymagana w bazie
     @Column(nullable = false)
     private String nazwa;
 
@@ -17,8 +23,11 @@ public class Sala {
 
     private boolean aktywna;
 
+    // Konstruktor bezargumentowy wymagany przez Hibernate
     public Sala() {
     }
+
+    //Konstruktor pełny inicjalizujący wszystkie pola encji sali kinowej.
 
     public Sala(Long id, String nazwa, int liczbaMiejsc, boolean aktywna) {
         this.id = id;
