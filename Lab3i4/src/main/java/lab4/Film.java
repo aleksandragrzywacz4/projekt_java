@@ -12,7 +12,6 @@ import lombok.NonNull;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Film {
-    // Tytuł filmu jest wymagany
     @NonNull
     private String tytul;
     private String gatunek;

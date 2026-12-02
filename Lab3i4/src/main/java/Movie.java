@@ -1,7 +1,6 @@
 
 /**
  * Reprezentuje dane filmu przenoszone między obiektem Java a dokumentem XML.
- * Zawiera identyfikator, tytuł i gatunek; ich poprawność sprawdza MovieXmlService.
  */
 public class Movie {
     private int id;

@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 /**
- * Obiekt DTO przechowujący niemutowalne dane biletu
+ * Obiekt DTO przechowujący niemutowalne dane biletu.
  */
 @AllArgsConstructor
 @Getter

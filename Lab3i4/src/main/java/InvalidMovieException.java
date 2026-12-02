@@ -1,7 +1,6 @@
 
 /**
- * Oznacza błąd danych pojedynczego filmu, np. brak tytułu lub niepoprawne ID.
- * Pozwala pominąć wadliwy rekord bez przerywania odczytu pozostałych filmów.
+ * Sygnalizuje niepoprawne dane filmu odczytanego z XML.
  */
 public class InvalidMovieException extends Exception {
 

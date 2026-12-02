@@ -5,8 +5,7 @@ import lombok.Getter;
 import lombok.ToString;
 
 /**
- * Klasa reprezentująca zestaw przekąsek (popcorn, napój, nachosy) w ramach rezerwacji,
- * tworzona z użyciem wzorca Builder.
+ * Klasa reprezentująca zestaw przekąsek (popcorn, napój, nachosy) w ramach rezerwacji, tworzona z użyciem wzorca Builder.
  */
 @Builder
 @Getter

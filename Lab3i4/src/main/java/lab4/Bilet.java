@@ -7,13 +7,11 @@ import lombok.NonNull;
 
 /**
  * Klasa modelu reprezentująca bilet na konkretny seans kinowy.
- * Adnotacja @Data generuje gettery, settery, equals, hashCode oraz toString.
  */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class Bilet {
-    // Seans jest wymagany (nie może być null)
     @NonNull
     private Seans seans;
     private int numerRzedu;

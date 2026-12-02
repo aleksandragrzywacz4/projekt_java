@@ -3,7 +3,6 @@ package pl.cinemahub.model;
 
 /**
  * Model sali kinowej z nazwą, liczbą miejsc i statusem aktywności.
- * Przenosi dane między kodem aplikacji a repozytorium JDBC.
  */
 public class Sala {
     private Long id;

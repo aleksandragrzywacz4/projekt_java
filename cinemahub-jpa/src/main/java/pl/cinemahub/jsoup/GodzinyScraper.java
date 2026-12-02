@@ -12,9 +12,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Wyszukuje ogłoszenia o godzinach dziekańskich i rektorskich w aktualnościach
- * uczelni (zadanie 10.3). Przegląda do 20 stron i porządkuje wyniki według daty
- * publikacji artykułu, a nie daty obowiązywania godzin wolnych.
+ * Wyszukuje ogłoszenia o godzinach dziekańskich i rektorskich w aktualnościach uczelni (zadanie 10.3).
  */
 public class GodzinyScraper {
 

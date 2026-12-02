@@ -2,18 +2,12 @@ package pl.cinemahub.service;
 import org.springframework.stereotype.Service;
 
 /**
- * Komponent realizujący klasyczny szyfr polialfabetyczny Vigenère'a
- * ze stałym słowem kluczowym CINEMA dla wielkich liter alfabetu łacińskiego.
+ * Komponent realizujący klasyczny szyfr polialfabetyczny Vigenère'a ze stałym słowem kluczowym CINEMA dla wielkich liter alfabetu łacińskiego.
  */
 @Service
 public class Vigenere {
-    // Klucz szyfrujący powtarzany cyklicznie po kolejnych literach wiadomośc
     private static final String KEY = "CINEMA";
 
-    /**
-     * Szyfruje podany tekst: litery A–Z przesuwa zgodnie z kolejnymi znakami klucza,
-     * a pozostałe znaki (np. cyfry, spacje, znaki interpunkcyjne) pozostawia bez zmian.
-     */
     public String encrypt(String text) {
         StringBuilder result = new StringBuilder();
         text = text.toUpperCase();
@@ -31,9 +25,6 @@ public class Vigenere {
         return result.toString();
     }
 
-    /**
-     * Deszyfruje tekst zaszyfrowany algorytmem Vigenère'a z użyciem klucza #KEY.
-     */
     public String decrypt(String text) {
         StringBuilder result = new StringBuilder();
         text = text.toUpperCase();

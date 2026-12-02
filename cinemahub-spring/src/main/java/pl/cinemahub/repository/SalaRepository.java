@@ -9,9 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Zapewnia dostęp do tabeli sale przez JdbcTemplate i mapuje wyniki SQL
- * na obiekty Sala. Dezaktywacja zachowuje rekord w bazie, a zwykły odczyt
- * obejmuje zarówno sale aktywne, jak i nieaktywne.
+ * Zapewnia dostęp do tabeli sale przez JdbcTemplate i mapuje wyniki SQL na obiekty Sala.
  */
 @Repository
 public class SalaRepository {
@@ -30,7 +28,6 @@ public class SalaRepository {
                     rs.getBoolean("aktywna")
             );
 
-    // CREATE
     public int add(Sala sala) {
         String sql = """
                 INSERT INTO sale (nazwa, liczba_miejsc, aktywna)
@@ -43,13 +40,11 @@ public class SalaRepository {
                 sala.isAktywna());
     }
 
-    // READ
     public List<Sala> findAll() {
         String sql = "SELECT * FROM sale";
         return jdbcTemplate.query(sql, salaRowMapper);
     }
 
-    // READ po ID
     public Optional<Sala> findById(Long id) {
         String sql = "SELECT * FROM sale WHERE id = ?";
 
@@ -58,7 +53,6 @@ public class SalaRepository {
                 .findFirst();
     }
 
-    // UPDATE
     public int update(Sala sala) {
         String sql = """
                 UPDATE sale
@@ -73,13 +67,11 @@ public class SalaRepository {
                 sala.getId());
     }
 
-    // DELETE aktywny na false
     public int softDelete(Long id) {
         String sql = "UPDATE sale SET aktywna = FALSE WHERE id = ?";
         return jdbcTemplate.update(sql, id);
     }
 
-    // DELETE rekordu
     public int hardDelete(Long id) {
         String sql = "DELETE FROM sale WHERE id = ?";
         return jdbcTemplate.update(sql, id);

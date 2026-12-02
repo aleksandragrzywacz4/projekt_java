@@ -9,9 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Zapewnia dostęp do tabeli filmy przez JdbcTemplate i mapuje wyniki SQL
- * na obiekty Film. Rozróżnia dezaktywację od trwałego usunięcia rekordu;
- * metody modyfikujące bazę zwracają liczbę zmienionych wierszy.
+ * Zapewnia dostęp do tabeli filmy przez JdbcTemplate i mapuje wyniki SQL na obiekty Film.
  */
 @Repository
 public class FilmRepository {
@@ -31,7 +29,6 @@ public class FilmRepository {
                     rs.getBoolean("aktywny")
             );
 
-    // CREATE
     public int add(Film film) {
         String sql = """
                 INSERT INTO filmy (tytul, gatunek, czas_trwania_minuty, aktywny)
@@ -45,13 +42,11 @@ public class FilmRepository {
                 film.isAktywny());
     }
 
-    // READ
     public List<Film> findAll() {
         String sql = "SELECT * FROM filmy";
         return jdbcTemplate.query(sql, filmRowMapper);
     }
 
-    // READ po ID
     public Optional<Film> findById(Long id) {
         String sql = "SELECT * FROM filmy WHERE id = ?";
 
@@ -60,7 +55,6 @@ public class FilmRepository {
                 .findFirst();
     }
 
-    // UPDATE
     public int update(Film film) {
         String sql = """
                 UPDATE filmy
@@ -76,13 +70,11 @@ public class FilmRepository {
                 film.getId());
     }
 
-    // DELETE - ustawia aktywny na false
     public int softDelete(Long id) {
         String sql = "UPDATE filmy SET aktywny = FALSE WHERE id = ?";
         return jdbcTemplate.update(sql, id);
     }
 
-    // DELETE - usuwanie rekordu z bazy
     public int hardDelete(Long id) {
         String sql = "DELETE FROM filmy WHERE id = ?";
         return jdbcTemplate.update(sql, id);
